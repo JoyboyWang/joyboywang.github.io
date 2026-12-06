@@ -39,6 +39,7 @@
         {{ with .Params.authors }}<span>{{ . | safeHTML }}</span><br>{{ end }}
         {{ with .Params.venue }}<em>{{ . | safeHTML }}</em>, {{ end }}{{ .Date.Format "2006" }}
         {{ with .Params.pdf }} <a href="{{ . }}">[PDF]</a>{{ end }}
+        {{ with .Params.project }} <a href="{{ . | relURL }}">[Project page]</a>{{ end }}
       </li>
       {{ else }}
       <li>No publications available yet.</li>
