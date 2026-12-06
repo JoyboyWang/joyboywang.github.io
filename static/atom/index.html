@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ATOM detects usable corners, edges, and surfaces on everyday objects and maps fingertip microgestures to digital controls in AR.">
+  <meta name="theme-color" content="#000000">
+  <title>ATOM: Geometry-Aware Microgesture towards Object-Agnostic Tangible Interaction</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="#top" aria-label="ATOM home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> ATOM</a>
+      <nav aria-label="Project sections">
+        <a href="#idea">Introduction</a>
+        <a href="#demos">Demos</a>
+        <a href="#system">System overview</a>
+        <a href="#results">More results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UIST 2026</p>
+          <h1 id="project-title">ATOM: Geometry-Aware Microgesture <span>towards Object-Agnostic Tangible Interaction</span></h1>
+          <div class="credits">
+            <p class="authors">
+              <span>Yinqiao Wang<sup>1,2</sup></span>
+              <span>Hao Xu<sup>1,2</sup></span>
+              <span>Qixuan Liu<sup>1,2</sup></span>
+              <span>Shengdong Zhao<sup>3</sup></span>
+              <span>Pheng-Ann Heng<sup>1,2</sup></span>
+              <span>Chi-Wing Fu<sup>1,2</sup></span>
+            </p>
+            <p class="affiliations">
+              <span><sup>1</sup> The Chinese University of Hong Kong</span>
+              <span><sup>2</sup> Institute of Medical Intelligence and XR</span>
+              <span><sup>3</sup> City University of Hong Kong</span>
+            </p>
+          </div>
+          <p class="hero-summary"><strong>TL;DR.</strong> Use the corners, edges, and surfaces of objects you’re already holding to control digital content in AR.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="https://arxiv.org/pdf/2608.11871">Paper <span aria-hidden="true">↗</span></a>
+            <a class="secondary-link" href="#demos">Watch the demos <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div id="idea" class="hero-gestures" role="group" aria-label="Three degrees of freedom for microgestures">
+          <div class="gesture-grid">
+            <article class="gesture corner">
+              <div class="gesture-header"><span class="gesture-type"><i aria-hidden="true"></i> CORNER</span><span>0 DoF</span></div>
+              <h3>Tap</h3>
+              <div class="gesture-art"><img src="assets/figures/corner-tap.webp" width="392" height="392" alt="A thumb tapping a marked corner on a spray-bottle trigger."></div>
+              <p>Trigger a discrete action, such as toggling a lamp.</p>
+            </article>
+            <article class="gesture edge">
+              <div class="gesture-header"><span class="gesture-type"><i aria-hidden="true"></i> EDGE</span><span>1 DoF</span></div>
+              <h3>Swipe along an edge</h3>
+              <div class="gesture-art"><img src="assets/figures/edge-swipe.webp" width="392" height="392" alt="A yellow arrow follows the curved edge of a spray-bottle trigger."></div>
+              <p>Adjust a single value, such as light intensity.</p>
+            </article>
+            <article class="gesture surface">
+              <div class="gesture-header"><span class="gesture-type"><i aria-hidden="true"></i> SURFACE</span><span>2 DoF</span></div>
+              <h3>Swipe across a surface</h3>
+              <div class="gesture-art surface-pair"><img src="assets/figures/surface-horizontal.webp" width="392" height="392" alt="A thumb swipes horizontally across the side of a spray nozzle."><img src="assets/figures/surface-vertical.webp" width="392" height="392" alt="A thumb swipes vertically across the same surface."></div>
+              <p>Control two axes, such as cursor movement or lamp direction.</p>
+            </article>
+          </div>
+          <p class="gesture-summary">ATOM (<strong>A</strong>gnostic and <strong>T</strong>angible <strong>O</strong>bject <strong>M</strong>icrogestures) automatically finds fine geometric features near the fingertip. It maps those features to controls with different degrees of freedom, so the same gesture vocabulary works across objects and grasps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section shell" aria-labelledby="overview-title">
+      <div class="section-intro">
+        <h2 id="overview-title">What ATOM enables</h2>
+        <p>A microgesture on the object you’re holding can control a digital task. ATOM finds usable controls on different objects and across different grasps.</p>
+      </div>
+      <figure class="overview-figure">
+        <img src="assets/figures/what-atom-enables.webp" width="2129" height="739" loading="lazy" alt="Three examples of object-based controls: scrubbing and zooming a cooking video from a pan handle, scrolling a paper with a marker, and opening a user manual from a spray bottle.">
+        <figcaption>
+          <span>Zoom and rewind a cooking video</span>
+          <span>Scroll through a paper</span>
+          <span>Open the user manual</span>
+        </figcaption>
+      </figure>
+      <div id="abstract" class="abstract">
+        <p>We present ATOM, an integrated framework towards agnostic and tangible object interactions with microgestures. Our goal is to support microgesture interactions across different everyday objects, with the capability to automatically leverage the geometric affordance of each object. We formulate a fingertip-aware detection pipeline to leverage generative 2D and 3D models for geometry enhancement and refinement. We then introduce a usability-based method to prioritize the detected elements based on their ergonomic suitability for interactions. Building on this foundation, we further develop an AR system to transform everyday handheld objects into tangible user interfaces with 0D, 1D, and 2D microgesture interactions. Across transitions among everyday cooking objects of varying shapes and sizes, ATOM outperformed ablation baselines in task completion, usability (SUS), and workload (NASA-TLX). A further study with 10 objects demonstrates ATOM’s generalizability across objects and grasps, highlighting its potential towards fluid, object-agnostic tangible interaction in real-world AR scenarios.</p>
+      </div>
+      <figure class="presentation-video">
+        <figcaption id="presentation-caption"><strong>Video</strong> (with audio)</figcaption>
+        <video controls playsinline preload="none" poster="assets/presentation.webp" aria-labelledby="presentation-caption">
+          <source src="assets/presentation.mp4" type="video/mp4">
+          <a href="assets/presentation.mp4">Open the video</a>
+        </video>
+      </figure>
+    </section>
+
+    <section id="demos" class="section demos-section" aria-labelledby="demos-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="demos-title">Interactive demos</h2>
+          <p class="recording-note">* Recorded live through the head-mounted display with foveated rendering.</p>
+        </div>
+        <div class="demo-grid demo-grid-primary">
+          <article class="demo">
+            <video controls autoplay muted loop playsinline poster="assets/demos/photo-frame.webp" aria-label="Lamp control with a photo frame">
+              <source src="assets/demos/photo-frame.mp4" type="video/mp4">
+              <a href="assets/demos/photo-frame.mp4">Open the photo frame demo video</a>
+            </video>
+            <div class="demo-copy"><h3>Lamp control with a photo frame</h3><p>Tap for power or color and swipe to adjust intensity.</p></div>
+          </article>
+          <article class="demo">
+            <video controls autoplay muted loop playsinline poster="assets/demos/water-pitcher.webp" aria-label="Screen control using a water pitcher">
+              <source src="assets/demos/water-pitcher.mp4" type="video/mp4">
+              <a href="assets/demos/water-pitcher.mp4">Open the water pitcher demo video</a>
+            </video>
+            <div class="demo-copy"><h3>Screen control with a water pitcher</h3><p>Swipe on the pitcher to move the on-screen cursor.</p></div>
+          </article>
+          <article class="demo">
+            <video controls autoplay muted loop playsinline poster="assets/demos/toy-cat.webp" aria-label="Flappy Bird using a toy cat">
+              <source src="assets/demos/toy-cat.mp4" type="video/mp4">
+              <a href="assets/demos/toy-cat.mp4">Open the toy cat demo video</a>
+            </video>
+            <div class="demo-copy"><h3>Flappy Bird with a toy cat</h3><p>Use taps on the toy to control the game.</p></div>
+          </article>
+        </div>
+
+        <h3 class="subheading">Application scenarios</h3>
+        <div class="demo-grid">
+          <article class="demo">
+            <video controls autoplay muted loop playsinline poster="assets/demos/tutorial-cooking.webp" aria-label="Simulated tutorial-guided cooking">
+              <source src="assets/demos/tutorial-cooking.mp4" type="video/mp4">
+              <a href="assets/demos/tutorial-cooking.mp4">Open the cooking demo video</a>
+            </video>
+            <div class="demo-copy"><h4>Tutorial-guided cooking</h4><p>Control a cooking video with the objects already in hand during a simulated kitchen task.</p></div>
+          </article>
+          <article class="demo">
+            <video controls autoplay muted loop playsinline poster="assets/demos/ar-browsing.webp" aria-label="Browsing a webpage in AR">
+              <source src="assets/demos/ar-browsing.mp4" type="video/mp4">
+              <a href="assets/demos/ar-browsing.mp4">Open the AR browsing demo video</a>
+            </video>
+            <div class="demo-copy"><h4>Browsing a webpage in AR</h4><p>Use everyday objects as input while browsing a virtual webpage.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="section shell" aria-labelledby="system-title">
+      <div class="section-intro">
+        <h2 id="system-title">System Overview</h2>
+        <p>The system detects geometric elements in 2D, projects them back into 3D, and prioritizes features the fingertip can reach and use.</p>
+      </div>
+      <ol class="system-steps">
+        <li><h3>Offline pre-scan</h3><p>Capture the object geometry before interaction.</p></li>
+        <li><h3>3D tracking</h3><p>Track the object and its pose during use.</p></li>
+        <li><h3>Geometric element detection</h3><p>Refine the geometry and assess fingertip reachability and usability.</p></li>
+        <li><h3>Interaction</h3><p>Map gestures on the selected elements to digital actions.</p></li>
+      </ol>
+      <figure class="pipeline-figure">
+        <figcaption>Geometric element detection pipeline</figcaption>
+        <a href="assets/figures/ar-pipeline.webp" aria-label="Open the full-size geometric element detection diagram">
+          <img src="assets/figures/ar-pipeline.webp" width="2800" height="637" loading="lazy" alt="The detection pipeline enhances the mesh and refines 2D edges, models fingertip reachability, then filters and ranks geometric elements for interaction.">
+        </a>
+      </figure>
+    </section>
+
+    <section id="results" class="section results-section" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="results-title">Detection results on diverse grasping objects</h2>
+          <p>Compare recorded grasps with their detected geometry. Alternate grasps of the same object show how the selected features change with hand pose.</p>
+        </div>
+        <div class="gallery" id="result-gallery">
+          <aside class="gallery-picker" hidden>
+            <h3 id="object-label">Objects <span id="object-count"></span></h3>
+            <div id="object-options" class="object-options" role="group" aria-labelledby="object-label"></div>
+          </aside>
+          <div class="gallery-detail">
+            <div class="result-heading">
+              <div><p class="eyebrow" id="case-index">Detection example</p><h3 id="result-name">Mug</h3></div>
+              <div id="grasp-options" class="grasp-options" role="group" aria-label="Grasp pose" hidden></div>
+            </div>
+            <div class="result-visuals">
+              <figure>
+                <video id="grasp-video" controls playsinline muted loop preload="none" poster="assets/results/mug-1-grasp.webp" src="assets/results/mug-1.mp4" aria-label="Recorded grasp 1 of the mug">
+                  Your browser does not support inline video.
+                </video>
+                <figcaption><span>Recorded grasp <span class="play-hint">(Play to see the microgesture)</span></span></figcaption>
+              </figure>
+              <figure>
+                <a id="detection-link" href="assets/results/mug-1-detection.webp" aria-label="Open full-size mug detection result">
+                  <img id="detection-image" src="assets/results/mug-1-detection.webp" width="780" height="780" loading="lazy" alt="Detection overlay for the first mug grasp.">
+                </a>
+                <figcaption>Detected geometry <a id="enlarge-result" href="assets/results/mug-1-detection.webp">View larger <span aria-hidden="true">↗</span></a></figcaption>
+              </figure>
+            </div>
+            <ul class="legend" aria-label="Geometry legend">
+              <li class="corner"><i aria-hidden="true"></i> Corners</li>
+              <li class="edge"><i aria-hidden="true"></i> Edges</li>
+              <li class="surface"><i aria-hidden="true"></i> Surfaces</li>
+            </ul>
+            <p id="result-announcement" class="visually-hidden" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="bibtex" class="section shell" aria-labelledby="bibtex-title">
+      <div class="citation-heading">
+        <h2 id="bibtex-title">BibTeX</h2>
+        <button id="copy-citation" type="button" hidden>Copy BibTeX</button>
+      </div>
+      <pre class="citation"><code id="citation-text">@inproceedings{wang2026atom,
+  author    = {Wang, Yinqiao and Xu, Hao and Liu, Qixuan and Zhao, Shengdong and Heng, Pheng-Ann and Fu, Chi-Wing},
+  title     = {{ATOM}: Geometry-Aware Microgesture towards Object-Agnostic Tangible Interaction},
+  booktitle = {Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology},
+  year      = {2026},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3830398.3830664}
+}</code></pre>
+      <p id="citation-status" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
